@@ -1,0 +1,8 @@
+{# One "Download" control per report: pick Excel, PDF or Word from the dropdown. #}
+{% macro dl(label, xlsx=none, pdf=none, docx=none, cls='secondary') -%}
+<details class="dl-menu"><summary class="button {{ cls }}">⬇ {{ label }} <span class="dl-caret">▾</span></summary><div class="dl-list">{% if xlsx %}<a href="{{ xlsx }}"><b>XLSX</b> Excel</a>{% endif %}{% if pdf %}<a href="{{ pdf }}"><b>PDF</b> PDF</a>{% endif %}{% if docx %}<a href="{{ docx }}"><b>DOCX</b> Word</a>{% endif %}</div></details>
+{%- endmacro %}
+{# Same dropdown for forms: each option submits the form with action=<value> #}
+{% macro dl_form(label, options, cls='primary') -%}
+<details class="dl-menu"><summary class="button {{ cls }}">⬇ {{ label }} <span class="dl-caret">▾</span></summary><div class="dl-list">{% for text, value in options %}<button type="submit" name="action" value="{{ value }}">{{ text }}</button>{% endfor %}</div></details>
+{%- endmacro %}

@@ -1,0 +1,1 @@
+{% for i in (1,2,3) %}<label>Recovery question {{ i }}</label><select name="q{{ i }}" required><option value="">Choose a question</option>{% for q in questions %}<option value="{{ q }}" {% if form and form.get('q'~i)==q %}selected{% endif %}>{{ q }}</option>{% endfor %}</select><input name="a{{ i }}" required autocomplete="off" placeholder="Your answer {{ i }}">{% endfor %}
